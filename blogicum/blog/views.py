@@ -1,4 +1,5 @@
 from django.utils import timezone
+from django.core.cache import cache
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import Http404
@@ -182,6 +183,10 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
     template_name = 'blog/detail.html'
 
     def form_valid(self, form):
+        post = get_object_or_404(
+            get_published_posts(),
+            id=self.kwargs['post_id'],
+        )
         form.instance.author = self.request.user
         form.instance.post = get_object_or_404(Post, id=self.kwargs['post_id'])
         return super().form_valid(form)
@@ -193,7 +198,7 @@ class CommentCreateView(LoginRequiredMixin, CreateView):
 
 class CommentUpdateView(LoginRequiredMixin, CommentEditMixin, UpdateView):
     form_class = CommentForm
-
+    
     def get_success_url(self):
         return reverse(
             "blog:post_detail",

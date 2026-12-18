@@ -16,7 +16,9 @@
           @{{ comment.author.username }}
         </a>
       </h5>
-      <small class="text-muted">{{ comment.created_at }}</small>
+      <small class="text-muted">
+        {{ comment.created_at }}
+      </small>
       <br>
       {{ comment.text|linebreaksbr }}
     </div>
